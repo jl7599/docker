@@ -1,0 +1,25 @@
+services:
+  icloudpd:
+    image: boredazfcuk/icloudpd:latest
+    container_name: icloudpd
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - user=${CONTAINER_USER:-user}
+      - user_id=${PUID:-1000}
+      - group=${CONTAINER_GROUP:-group}
+      - group_id=${PGID:-1000}
+      - apple_id=${APPLE_ID}
+      - download_path=/home/${CONTAINER_USER:-user}/iCloud
+      - download_interval=${DOWNLOAD_INTERVAL:-86400}
+      - folder_structure=${FOLDER_STRUCTURE:-{:%Y/%m/%d}}
+      - photo_size=${PHOTO_SIZE:-original}
+      - icloud_china=${ICLOUD_CHINA:-false}
+      - auth_china=${ICLOUD_CHINA:-false}
+      - convert_heic_to_jpeg=${CONVERT_HEIC_TO_JPEG:-false}
+    healthcheck:
+      test: /usr/local/bin/healthcheck.sh
+      start_period: 30s
+    volumes:
+      - ${CONFIG_DIR:-./config}:/config
+      - ${PHOTOS_DIR:-./photos}:/home/${CONTAINER_USER:-user}/iCloud
